@@ -47,8 +47,6 @@ Tested on Ubuntu 24.04. Windows / macOS not supported yet.
 - **Live model switching from the UI**: pick LLM and Whisper models on the fly
   with no restart.
 
-A static UI mockup lives in [mockup.html](mockup.html) for reference.
-
 ## Recommended setup (tested)
 
 The combination that's been driving the development testing, on a single
