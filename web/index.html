@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Listener</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span id="liveDot" class="dot"></span> Listener</div>
+
+    <div class="src-toggles">
+      <label id="micInd" class="toggle off"><span class="led"></span>🎙 Mic</label>
+      <label id="sysInd" class="toggle off"><span class="led"></span>🔊 Sys</label>
+    </div>
+
+    <span id="whisperPill" class="pill">whisper: —</span>
+    <span id="llmPill" class="pill">llm: —</span>
+
+    <div class="spacer"></div>
+
+    <span id="statusPill" class="pill warn">connecting…</span>
+    <button id="settingsBtn" class="gear" title="Show current config">⚙</button>
+  </header>
+
+  <main id="stream">
+    <div class="empty-hint" id="emptyHint">
+      <div class="empty-card">
+        <div class="empty-title">Listening</div>
+        <div class="empty-sub">Speak into your mic. Each statement will appear here as a transcription bubble, followed by an AI context bubble.</div>
+        <div class="empty-meta" id="emptyMeta"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span id="stats">statements: 0</span>
+    <span id="latencyStats" class="muted-stat">whisper avg: —    ollama avg: —</span>
+    <div class="spacer"></div>
+    <span id="endpoint" class="pill">ws: —</span>
+  </footer>
+
+  <!-- Settings / config info modal -->
+  <div class="scrim hidden" id="settingsModal">
+    <div class="modal">
+      <header>
+        <h2>⚙ Current configuration</h2>
+        <span class="modal-sub">read-only · edit ~/.config/listener/config.json &amp; restart</span>
+        <div class="spacer"></div>
+        <button class="gear" id="closeSettings">✕</button>
+      </header>
+      <div class="modal-body" id="modalBody">
+        loading…
+      </div>
+      <footer class="modal-footer">
+        <button class="btn ghost" id="closeSettings2">Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

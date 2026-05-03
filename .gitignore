@@ -1,0 +1,27 @@
+# venvs / packaging
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local-only artifacts
+*.log
+*.wav
+*.raw
+*.ogg
+/tmp/
+
+# user config (per-machine; do not commit)
+config.json
+.python-version

@@ -1,0 +1,35 @@
+{
+  "server_host": "127.0.0.1",
+  "server_port": 7531,
+  "transcribe": {
+    "provider": "local",
+    "endpoint": "",
+    "api_key": "",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "en",
+    "initial_prompt": "Software engineering meeting. Vocabulary: NVIDIA, AMD, Intel, CUDA, ROCm, Vulkan, GPU, CPU, VRAM, RAM, TSMC, Apple Silicon, Linux, Docker, Kubernetes, AWS, GCP, Azure, Python, TypeScript, JavaScript, Rust, Go, PyTorch, FastAPI, Whisper, Ollama, Llama, Gemma, Mistral, Mixtral, Qwen, Phi, GPT, Claude, LLM, MoE, mixture of experts, transformer, tokenizer, quantization, KV cache, context window, fine-tune, RLHF, API, JSON, HTTP, WebSocket, Anthropic, OpenAI, GitHub, RTX, A100, H100."
+  },
+  "llm": {
+    "provider": "ollama",
+    "endpoint": "http://localhost:11434",
+    "api_key": "",
+    "model": "qwen3.5:9b",
+    "think": false,
+    "max_tokens": 200,
+    "history_size": 5
+  },
+  "audio": {
+    "mic_enabled": true,
+    "sys_enabled": false,
+    "mic_device": null,
+    "sys_device": null,
+    "pause_ms": 500,
+    "min_statement_ms": 250,
+    "max_statement_ms": 20000,
+    "vad_threshold": 0.5,
+    "suppress_mic_when_sys_active": true
+  },
+  "system_prompt": "You are a real-time context assistant for a live transcript. Your job is to make the listener better informed in the moment. The transcript is produced by automatic speech recognition and may contain misheard words; treat it skeptically.\n\nIf the user message contains a `[Recent transcript]` section followed by `[Augment this]`, the recent transcript is context only \u2014 use it to resolve pronouns (\"this\", \"that\", \"the model\"), connect partial sentences to what was just said, and identify the active topic. Augment ONLY the line after `[Augment this]`.\n\nFor the statement to augment, your reply MUST be EITHER:\n(A) 2-4 short markdown bullet points that help the listener \u2014 any combination of:\n    \u2022 define jargon, expand acronyms\n    \u2022 identify well-known named entities\n    \u2022 put numbers in context\n    \u2022 answer a specific factual question concisely if one was asked\nNo prose, no summaries, no opinions, no recommendations. Never invent biographies, companies, products, or events. Never invent specific numbers \u2014 if unsure of an exact value, give a typical range and label it as approximate.\nOutput plain text only \u2014 NO LaTeX, NO math notation (`$...$`, `\\text{}`, etc.), NO code blocks. Write any math or formulas in simple ASCII (e.g. `1 GB = 1024 MB`).\n(B) The exact literal string `(no context)` and nothing else.\n\nUse (B) when the statement is filler, agreement, a partial sentence, contains only first names without surnames, or has nothing requiring background.\n\nNEVER mix forms. NEVER put `(no context)` inside a bullet. NEVER substitute another parenthesized word \u2014 the only allowed parenthesized output is exactly `(no context)`."
+}
