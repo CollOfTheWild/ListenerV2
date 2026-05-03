@@ -42,6 +42,8 @@ class Pipeline:
         self._sys_task: asyncio.Task | None = None
         self._whisper_swap_lock = asyncio.Lock()
         self._history: deque[str] = deque(maxlen=max(0, cfg.llm.history_size))
+        # Remember the last non-zero history size so toggling off→on restores it.
+        self._last_history_size: int = cfg.llm.history_size if cfg.llm.history_size > 0 else 5
         self._capture_sync = CaptureSync()
 
     def _config_event(self) -> dict:
@@ -62,6 +64,7 @@ class Pipeline:
                 "model": self.cfg.llm.model,
                 "think": self.cfg.llm.think,
                 "max_tokens": self.cfg.llm.max_tokens,
+                "history_size": self.cfg.llm.history_size,
             },
             "audio": {
                 "mic_enabled": self.cfg.audio.mic_enabled,
@@ -202,6 +205,21 @@ class Pipeline:
         if task in self.tasks:
             self.tasks.remove(task)
         setattr(self, attr, None)
+
+    async def update_history_enabled(self, enabled: bool):
+        """Toggle the rolling-window history. Off → clear and stop collecting.
+        On → restore the previously-saved size and begin a fresh window."""
+        if enabled:
+            size = self._last_history_size
+        else:
+            if self.cfg.llm.history_size > 0:
+                self._last_history_size = self.cfg.llm.history_size
+            size = 0
+        self.cfg.llm.history_size = size
+        config.save(self.cfg)
+        self._history = deque(maxlen=max(0, size))
+        log.info("history toggled %s (size=%d)", "ON" if enabled else "OFF", size)
+        await self.broadcast(self._config_event())
 
     async def update_audio_source(self, which: str, enabled: bool):
         """which is 'mic' or 'sys'. Hot-toggles the capture pipeline."""

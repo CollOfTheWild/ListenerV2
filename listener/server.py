@@ -26,6 +26,10 @@ class SetAudioSource(BaseModel):
     source: str  # "mic" or "sys"
     enabled: bool
 
+
+class SetHistory(BaseModel):
+    enabled: bool
+
 log = logging.getLogger(__name__)
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -186,6 +190,14 @@ async def set_whisper_model(body: SetWhisperModel):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     return {"ok": True, "model": body.model}
+
+
+@app.post("/api/llm/history")
+async def set_history(body: SetHistory):
+    if pipeline is None:
+        raise HTTPException(status_code=503, detail="pipeline not ready")
+    await pipeline.update_history_enabled(body.enabled)
+    return {"ok": True, "enabled": body.enabled, "size": pipeline.cfg.llm.history_size}
 
 
 @app.post("/api/audio/source")

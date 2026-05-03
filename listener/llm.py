@@ -30,6 +30,9 @@ class OllamaClient:
         history: list[str] | None = None,
         stats_out: dict | None = None,
     ) -> AsyncIterator[str]:
+        # Always wrap with [Augment this] so the system prompt's instructions
+        # apply uniformly. Without the marker, models tend to read the prompt
+        # as expecting one and output (no context) for everything.
         if history:
             recent = "\n".join(f"- {h}" for h in history)
             user_content = (
@@ -37,7 +40,7 @@ class OllamaClient:
                 f"[Augment this]\n{statement}"
             )
         else:
-            user_content = statement
+            user_content = f"[Augment this]\n{statement}"
         payload = {
             "model": self.model,
             "messages": [

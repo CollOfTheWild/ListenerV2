@@ -6,6 +6,7 @@ const whisperPill = document.getElementById("whisperPill");
 const llmPill = document.getElementById("llmPill");
 const micInd = document.getElementById("micInd");
 const sysInd = document.getElementById("sysInd");
+const histInd = document.getElementById("histInd");
 const endpointPill = document.getElementById("endpoint");
 const liveDot = document.getElementById("liveDot");
 const statsEl = document.getElementById("stats");
@@ -173,6 +174,7 @@ function applyConfig(cfg) {
   llmPill.textContent = `llm: ${cfg.llm.model}`;
   setToggleState(micInd, !!cfg.audio.mic_enabled);
   setToggleState(sysInd, !!cfg.audio.sys_enabled);
+  setToggleState(histInd, (cfg.llm.history_size || 0) > 0);
   emptyMeta.textContent =
     `whisper ${cfg.transcribe.model}  ·  ${cfg.llm.model} @ ${cfg.llm.endpoint}  ·  pause ${cfg.audio.pause_ms}ms · min ${cfg.audio.min_statement_ms}ms`;
 }
@@ -208,6 +210,27 @@ async function toggleSource(source, el) {
 
 micInd.onclick = () => toggleSource("mic", micInd);
 sysInd.onclick = () => toggleSource("sys", sysInd);
+
+async function toggleHistory() {
+  if (!lastConfig) return;
+  const wasOn = histInd.classList.contains("on");
+  const target = !wasOn;
+  histInd.classList.add("busy");
+  try {
+    const r = await fetch("/api/llm/history", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled: target }),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${await r.text()}`);
+    // Server broadcasts a config event with the new state.
+  } catch (e) {
+    console.error("history toggle failed:", e);
+    setToggleState(histInd, wasOn);
+    alert(`Couldn't toggle history: ${e.message || e}`);
+  }
+}
+histInd.onclick = toggleHistory;
 
 function renderConfigModal(cfg) {
   if (!cfg) { modalBody.textContent = "no config received yet."; return; }
