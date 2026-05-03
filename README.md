@@ -9,11 +9,17 @@ while formulating responses.
 
 ## Demo
 
-![demo](assets/listener-demo.gif)
+![Live demo: speak, transcribe, see context bullets stream in](assets/listener-demo.gif)
 
-| Empty state — pre-speech | Mid-conversation with augmentation |
-| --- | --- |
-| ![initial screen](assets/initial-screen.png) | ![speech with context bubbles](assets/speech.png) |
+*Empty state, before any speech is detected:*
+
+![Initial screen with 'Listening' hint card](assets/initial-screen.png)
+
+*Mid-conversation — transcription bubbles paired with LLM context bullets:*
+
+![Stream of transcription and context bubbles](assets/speech.png)
+
+> *(click any image to zoom)*
 
 ```
 mic capture ─→ silero VAD ─→ whisper ─┐
